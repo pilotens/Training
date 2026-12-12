@@ -4,7 +4,7 @@ import { TopBar } from '../components/TopBar';
 import { formatDuration } from '../lib/format';
 import { useLive } from '../lib/hooks';
 import { navigate } from '../lib/router';
-import { matches } from '../lib/search';
+import { bySearch, matches } from '../lib/search';
 import { CATEGORIES, type Category, type Exercise } from '../types';
 
 export function ExercisesScreen() {
@@ -16,7 +16,7 @@ export function ExercisesScreen() {
     () =>
       (all ?? [])
         .filter((e) => (cat === null || e.category === cat) && matches(e.name, query))
-        .sort((a, b) => a.name.localeCompare(b.name, 'sv')),
+        .sort(bySearch(query)),
     [all, query, cat],
   );
   const active = filtered.filter((e) => !e.archived);

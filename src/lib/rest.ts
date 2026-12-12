@@ -102,12 +102,16 @@ export function useRest(): { rest: RestState | null; remainingSec: number; flash
   useEffect(() => {
     const fn = () => force((n) => n + 1);
     subs.add(fn);
-    const t = setInterval(fn, 250);
     return () => {
       subs.delete(fn);
-      clearInterval(t);
     };
   }, []);
+  const running = state !== null;
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(() => force((n) => n + 1), 250);
+    return () => clearInterval(t);
+  }, [running]);
   const remainingSec = state ? Math.max(0, Math.ceil((state.endsAt - Date.now()) / 1000)) : 0;
   return { rest: state, remainingSec, flash: flashCount };
 }

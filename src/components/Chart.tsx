@@ -27,11 +27,13 @@ interface Props {
   /** Möjliga avstånd mellan y-axelns linjer. */
   ySteps?: number[];
   height?: number;
-  /** Egen text för vald punkt. */
+  /** Värdetext för vald punkt (datumet skrivs av grafen). */
   readout?: (index: number) => ComponentChildren;
 }
 
 const M = { top: 14, right: 16, bottom: 26, left: 48 };
+/** Luft mellan y-axelns siffror och första/sista punkten. */
+const PAD_X = 14;
 
 function niceStep(range: number, target: number, steps?: number[]): number {
   const raw = range / target;
@@ -83,7 +85,7 @@ export function Chart({ xs, series, formatY, invert, ySteps, height = 220, reado
   const W = width;
   const pw = W - M.left - M.right;
   const ph = H - M.top - M.bottom;
-  const sx = (x: number) => M.left + ((x - x0) / (x1 - x0)) * pw;
+  const sx = (x: number) => M.left + PAD_X + ((x - x0) / (x1 - x0)) * (pw - 2 * PAD_X);
   const sy = (v: number) => {
     const t = (v - y0) / (y1 - y0 || 1);
     return invert ? M.top + t * ph : M.top + (1 - t) * ph;
@@ -110,11 +112,16 @@ export function Chart({ xs, series, formatY, invert, ySteps, height = 220, reado
   };
 
   const selIdx = Math.min(sel, xs.length - 1);
-  const anyRecords = series.some((s) => s.records.some(Boolean));
+  // Personbästa = senaste gången ett nytt rekord sattes (vid lika gäller första tillfället).
+  const pbIndex = series.map((s) => s.records.lastIndexOf(true));
+  const anyPb = pbIndex.some((i) => i >= 0);
+  const selIsRecord = series.some((s) => s.records[selIdx]);
+  // Vid många pass visas bara linjen, vald punkt och personbästa.
+  const showDots = xs.length < 2 || (pw - 2 * PAD_X) / (xs.length - 1) >= 10;
 
   return (
     <div class="chart">
-      {(series.length > 1 || anyRecords) && (
+      {(series.length > 1 || anyPb) && (
         <div class="chart-legend">
           {series.length > 1 &&
             series.map((s) => (
@@ -123,33 +130,32 @@ export function Chart({ xs, series, formatY, invert, ySteps, height = 220, reado
                 {s.name}
               </span>
             ))}
-          {anyRecords && (
+          {anyPb && (
             <span>
               <svg width="14" height="14" aria-hidden="true">
                 <circle cx="7" cy="7" r="5" fill="none" stroke={RECORD_COLOR} stroke-width="2" />
               </svg>
-              Nytt rekord
+              Personbästa
             </span>
           )}
         </div>
       )}
 
       <div class="chart-readout">
-        {readout ? (
-          readout(selIdx)
-        ) : (
-          <>
-            <div class="date">{formatDateShort(xs[selIdx])}</div>
-            <div class="vals">
-              {series
+        <div class="date">
+          {formatDateShort(xs[selIdx])}
+          {selIsRecord && <span class="star"> · ★ nytt rekord</span>}
+        </div>
+        <div class="vals">
+          {readout
+            ? readout(selIdx)
+            : series
                 .map((s) => {
                   const v = s.values[selIdx];
                   return `${series.length > 1 ? `${s.name} ` : ''}${v === null ? '–' : formatY(v)}`;
                 })
                 .join(' · ')}
-            </div>
-          </>
-        )}
+        </div>
       </div>
 
       <div
@@ -211,15 +217,16 @@ export function Chart({ xs, series, formatY, invert, ySteps, height = 220, reado
             ) : null;
           })}
 
-          {/* Punkter; rekord får en guldring */}
-          {series.map((s) =>
+          {/* Punkter; personbästa får en guldring */}
+          {series.map((s, si) =>
             s.values.map((v, i) => {
               if (v === null) return null;
-              const rec = s.records[i];
+              const isPb = i === pbIndex[si];
               const isSel = i === selIdx;
+              if (!showDots && !isPb && !isSel && !(s.values.length === 1)) return null;
               return (
                 <g key={`${s.name}-${i}`}>
-                  {rec && <circle cx={sx(xs[i])} cy={sy(v)} r={8} fill={SURFACE} stroke={RECORD_COLOR} stroke-width="2" />}
+                  {isPb && <circle cx={sx(xs[i])} cy={sy(v)} r={9} fill={SURFACE} stroke={RECORD_COLOR} stroke-width="2.5" />}
                   <circle
                     cx={sx(xs[i])}
                     cy={sy(v)}

@@ -74,11 +74,8 @@ export function ExerciseProgressScreen({ id }: { id: string }) {
                   const p = points[i];
                   return (
                     <>
-                      <div class="date">{formatDateShort(p.date)}</div>
-                      <div class="vals">
-                        Tyngsta {formatNumber(p.topWeight)} kg × {p.topWeightReps}
-                        {p.e1rm !== null && ` · 1RM ≈ ${formatNumber1(p.e1rm)} kg`}
-                      </div>
+                      Tyngsta {formatNumber(p.topWeight)} kg × {p.topWeightReps}
+                      {p.e1rm !== null && ` · 1RM ≈ ${formatNumber1(p.e1rm)} kg`}
                     </>
                   );
                 }}
@@ -126,12 +123,7 @@ export function ExerciseProgressScreen({ id }: { id: string }) {
                 ]}
                 readout={(i) => {
                   const p = points[i];
-                  return (
-                    <>
-                      <div class="date">{formatDateShort(p.date)}</div>
-                      <div class="vals">{formatSet(p.maxRepsWeight, p.maxReps, 'kroppsvikt')}</div>
-                    </>
-                  );
+                  return <>Flest reps: {formatSet(p.maxRepsWeight, p.maxReps, 'kroppsvikt')}</>;
                 }}
               />
             </div>

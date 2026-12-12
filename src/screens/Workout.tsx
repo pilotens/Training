@@ -4,7 +4,7 @@ import { ExercisePicker } from '../components/ExercisePicker';
 import { RestBar } from '../components/Rest';
 import { SetEditSheet } from '../components/SetEditSheet';
 import { Sheet } from '../components/Sheet';
-import { formatDay, formatDuration, formatNumber, formatSet, parseNumber } from '../lib/format';
+import { formatDay, formatDuration, formatNumber, formatSet, formatSetLong, parseNumber } from '../lib/format';
 import { useLive, useTick } from '../lib/hooks';
 import { startRest, stopRest } from '../lib/rest';
 import { navigate } from '../lib/router';
@@ -35,11 +35,6 @@ type SheetState =
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 const weightText = (n: number) => (n > 0 ? formatNumber(n) : '');
-
-function rowText(weight: number, reps: number, kind: ExerciseKind): string {
-  if (kind === 'kroppsvikt') return formatSet(weight, reps, kind);
-  return weight > 0 ? `${formatNumber(weight)} kg × ${reps}` : `– kg × ${reps}`;
-}
 
 export function WorkoutScreen({ id }: { id: string }) {
   const [w, setW] = useState<Workout | null>(null);
@@ -328,7 +323,7 @@ export function WorkoutScreen({ id }: { id: string }) {
                     onClick={() => (s.done ? setSheet({ type: 'set', ex: exIdx, set: k }) : setActive({ ex: exIdx, set: k }))}
                   >
                     <span class="no">{k + 1}</span>
-                    <span class="val">{rowText(s.weight, s.reps, kind)}</span>
+                    <span class="val">{formatSetLong(s.weight, s.reps, kind)}</span>
                     <span class="mark">{s.done ? '✓' : isActive ? '●' : ''}</span>
                     <span class="prev">{p ? `förra ${formatSet(p.weight, p.reps, kind)}` : ''}</span>
                   </button>

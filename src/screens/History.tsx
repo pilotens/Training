@@ -11,7 +11,6 @@ interface Item {
   href: string;
   title: string;
   sub: string;
-  run: boolean;
 }
 
 export function HistoryScreen() {
@@ -34,7 +33,6 @@ export function HistoryScreen() {
         ]
           .filter(Boolean)
           .join(' · '),
-        run: false,
       });
     }
     for (const r of runs) {
@@ -52,7 +50,6 @@ export function HistoryScreen() {
         ]
           .filter(Boolean)
           .join(' · '),
-        run: true,
       });
     }
     return list.sort((a, b) => b.date - a.date);
@@ -83,7 +80,7 @@ export function HistoryScreen() {
                 <a key={it.key} class="list-item" href={it.href}>
                   <div class="main">
                     <div class="title">
-                      {it.title} {it.run && <span class="badge">Löpning</span>}
+                      {it.title}
                     </div>
                     <div class="sub">{it.sub}</div>
                   </div>

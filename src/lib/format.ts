@@ -32,6 +32,12 @@ export function formatSet(weight: number, reps: number, kind: ExerciseKind): str
   return `${formatNumber(weight)} × ${reps}`;
 }
 
+/** "80 kg × 9", eller "KV × 12" / "+10 kg × 8". Tom vikt visas som "–". */
+export function formatSetLong(weight: number, reps: number, kind: ExerciseKind): string {
+  if (kind === 'kroppsvikt') return `${weight > 0 ? `+${formatNumber(weight)} kg` : 'KV'} × ${reps}`;
+  return `${weight > 0 ? formatNumber(weight) : '–'} kg × ${reps}`;
+}
+
 /** 1650 → "27:30", 4530 → "1:15:30" */
 export function formatDuration(totalSec: number): string {
   const s = Math.max(0, Math.round(totalSec));

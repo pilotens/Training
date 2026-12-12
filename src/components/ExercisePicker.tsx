@@ -2,7 +2,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { getExercises, putExercise } from '../db/db';
 import { useLive } from '../lib/hooks';
 import { newId } from '../lib/id';
-import { matches } from '../lib/search';
+import { bySearch, matches } from '../lib/search';
 import { CATEGORIES, type Category, type Exercise } from '../types';
 import { ExerciseForm } from './ExerciseForm';
 import { Sheet } from './Sheet';
@@ -25,7 +25,7 @@ export function ExercisePicker({ title = 'Välj övning', onPick, onClose, chose
     if (!all) return [];
     return all
       .filter((e) => !e.archived && (cat === null || e.category === cat) && matches(e.name, query))
-      .sort((a, b) => a.name.localeCompare(b.name, 'sv'));
+      .sort(bySearch(query));
   }, [all, query, cat]);
 
   if (creating) {

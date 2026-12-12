@@ -18,11 +18,8 @@ export function RunProgressScreen() {
     const p = paces[i];
     return (
       <>
-        <div class="date">{formatDateShort(r.date)}</div>
-        <div class="vals">
-          {formatNumber(r.distanceKm)} km · {formatDuration(r.durationSec)}
-          {p !== null && ` · ${formatPace(p)} /km`}
-        </div>
+        {formatNumber(r.distanceKm)} km · {formatDuration(r.durationSec)}
+        {p !== null && ` · ${formatPace(p)} /km`}
       </>
     );
   };

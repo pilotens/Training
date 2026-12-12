@@ -3,7 +3,7 @@ import { deleteWorkout, getExercises, getWorkout, putWorkout } from '../db/db';
 import { SetEditSheet } from '../components/SetEditSheet';
 import { TopBar } from '../components/TopBar';
 import { estimate1RM } from '../lib/calc';
-import { formatDateLong, formatNumber1, formatSet, formatTime } from '../lib/format';
+import { formatDateLong, formatNumber1, formatSetLong, formatTime } from '../lib/format';
 import { useLive } from '../lib/hooks';
 import { navigate } from '../lib/router';
 import { summarize } from '../lib/workout';
@@ -111,7 +111,7 @@ export function WorkoutDetailScreen({ id }: { id: string }) {
                 return (
                   <button key={k} class="detail-set" onClick={() => setEditing({ ex: exIdx, set: k })}>
                     <span class="no">{k + 1}</span>
-                    <span>{formatSet(set.weight, set.reps, kind)}{kind === 'vikt' ? ' kg' : ''}</span>
+                    <span>{formatSetLong(set.weight, set.reps, kind)}</span>
                     {e1 !== null && <span class="e1rm">1RM ≈ {formatNumber1(e1)}</span>}
                   </button>
                 );
