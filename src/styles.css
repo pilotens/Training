@@ -586,6 +586,8 @@ input[type='date'].input {
 
 .template-btn {
   display: flex;
+  flex: 1;
+  min-width: 0;
   align-items: center;
   gap: 12px;
   width: 100%;
@@ -1011,6 +1013,7 @@ input[type='date'].input {
   color: #fff;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   text-decoration: none;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
