@@ -1,7 +1,11 @@
+import { useEffect } from 'preact/hooks';
 import { useRegisterSW } from 'virtual:pwa-register/preact';
 
-/** Visar en rad när en ny version av appen finns. Appen uppdateras först när du trycker. */
-export function UpdateBanner() {
+/**
+ * Ny version av appen: uppdateras automatiskt när du inte är mitt i ett pass.
+ * Under ett pass visas i stället en rad med knappen Uppdatera, så att inget avbryts.
+ */
+export function UpdateBanner({ busy }: { busy: boolean }) {
   const {
     needRefresh: [needRefresh],
     updateServiceWorker,
@@ -16,6 +20,10 @@ export function UpdateBanner() {
       setInterval(check, 60 * 60 * 1000);
     },
   });
+
+  useEffect(() => {
+    if (needRefresh && !busy) void updateServiceWorker(true);
+  }, [needRefresh, busy]);
 
   if (!needRefresh) return null;
   return (

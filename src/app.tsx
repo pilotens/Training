@@ -71,7 +71,7 @@ export function App() {
 
   return (
     <div class={`app${fullscreen ? ' fullscreen' : ''}`}>
-      <UpdateBanner />
+      <UpdateBanner busy={parts[0] === 'pass'} />
       {view}
       {!fullscreen && <TabBar active={tab} />}
       <RestPill hidden={parts[0] === 'pass'} />
