@@ -103,9 +103,13 @@ export function WorkoutDetailScreen({ id }: { id: string }) {
           const kind = info?.kind ?? 'vikt';
           return (
             <div class="list detail-ex" key={exIdx}>
-              <a class="name" href={`#/utveckling/${e.exerciseId}`} style="display:block;color:inherit;text-decoration:none">
-                {info?.name ?? 'Okänd övning'} <span class="muted small">›</span>
-              </a>
+              {kind === 'stretch' ? (
+                <div class="name">{info?.name ?? 'Okänd övning'}</div>
+              ) : (
+                <a class="name" href={`#/utveckling/${e.exerciseId}`} style="display:block;color:inherit;text-decoration:none">
+                  {info?.name ?? 'Okänd övning'} <span class="muted small">›</span>
+                </a>
+              )}
               {e.sets.map((set, k) => {
                 const e1 = kind === 'vikt' ? estimate1RM(set.weight, set.reps) : null;
                 return (

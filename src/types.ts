@@ -1,8 +1,11 @@
-export const CATEGORIES = ['Ben', 'Bröst', 'Rygg', 'Axlar', 'Armar', 'Bål'] as const;
+export const CATEGORIES = ['Ben', 'Bröst', 'Rygg', 'Axlar', 'Armar', 'Bål', 'Rörlighet'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-/** vikt: vikt × reps. kroppsvikt: vikten är extravikt, grafen visar reps. */
-export type ExerciseKind = 'vikt' | 'kroppsvikt';
+/**
+ * vikt: vikt × reps. kroppsvikt: vikten är extravikt, grafen visar reps.
+ * stretch: "reps" är antal sekunder att hålla, ingen vikt och ingen graf.
+ */
+export type ExerciseKind = 'vikt' | 'kroppsvikt' | 'stretch';
 
 export interface Exercise {
   id: string;

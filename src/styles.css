@@ -1272,3 +1272,16 @@ input[type='date'].input {
 .time-fields .input {
   text-align: center;
 }
+
+.hold-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

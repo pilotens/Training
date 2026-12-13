@@ -15,11 +15,11 @@ export function TrainScreen() {
       getExercises(),
       getWorkouts(),
     ]);
-    return { ongoing, templates, names: new Map(exercises.map((e) => [e.id, e.name])), workouts };
+    return { ongoing, templates, byId: new Map(exercises.map((e) => [e.id, e])), workouts };
   });
 
   if (!data) return <TopBar title="Träna" />;
-  const { ongoing, templates, names, workouts } = data;
+  const { ongoing, templates, byId, workouts } = data;
 
   const lastDone = (t: Template) => {
     for (let i = workouts.length - 1; i >= 0; i--) {
@@ -65,7 +65,11 @@ export function TrainScreen() {
         <div class="stack">
           {templates.map((t) => {
             const last = lastDone(t);
-            const exNames = t.items.map((i) => names.get(i.exerciseId) ?? '?').join(', ');
+            const strength = t.items.filter((i) => byId.get(i.exerciseId)?.kind !== 'stretch');
+            const hasStretch = strength.length < t.items.length;
+            const exNames = [...strength.map((i) => byId.get(i.exerciseId)?.name ?? '?'), hasStretch ? 'stretch' : null]
+              .filter(Boolean)
+              .join(', ');
             return (
               <div key={t.id} style="display:flex;align-items:center;gap:6px">
                 <button class="template-btn" onClick={() => void startTemplate(t)}>

@@ -34,7 +34,7 @@ function checkExercise(v: unknown): v is Exercise {
     isStr(v.id) &&
     isStr(v.name) &&
     (CATEGORIES as readonly unknown[]).includes(v.category) &&
-    (v.kind === 'vikt' || v.kind === 'kroppsvikt') &&
+    (v.kind === 'vikt' || v.kind === 'kroppsvikt' || v.kind === 'stretch') &&
     isNum(v.restSec) &&
     isBool(v.custom) &&
     isBool(v.archived)

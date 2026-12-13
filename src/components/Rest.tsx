@@ -11,7 +11,7 @@ export function RestBar() {
     return (
       <div class="rest done" onClick={stopRest}>
         <div class="time">
-          <small>Vila klar</small>Kör!
+          <small>{rest.mode === 'hold' ? 'Klart' : 'Vila klar'}</small>{rest.mode === 'hold' ? 'Nästa!' : 'Kör!'}
         </div>
         <button onClick={stopRest}>OK</button>
       </div>
@@ -22,7 +22,7 @@ export function RestBar() {
     <div class="rest">
       <div style="flex:1">
         <div class="time">
-          <small>Vila</small>
+          <small>{rest.mode === 'hold' ? 'Håll' : 'Vila'}</small>
           {formatDuration(remainingSec)}
         </div>
         <div class="bar">
@@ -46,7 +46,9 @@ export function RestPill({ hidden }: { hidden: boolean }) {
   if (hidden || !rest) return null;
   return (
     <a class="rest-pill" href={href}>
-      {rest.doneAt ? 'Vila klar – tillbaka till passet' : `Vila ${formatDuration(remainingSec)} · till passet`}
+      {rest.doneAt
+        ? 'Klart – tillbaka till passet'
+        : `${rest.mode === 'hold' ? 'Håll' : 'Vila'} ${formatDuration(remainingSec)} · till passet`}
     </a>
   );
 }

@@ -113,12 +113,21 @@ export function TemplateEditScreen({ id }: { id: string }) {
                     <button onClick={() => updateItem(i, { sets: Math.min(20, it.sets + 1) })}>+</button>
                     <span class="muted small">set</span>
                   </div>
-                  <div class="stepper">
-                    <button onClick={() => updateItem(i, { reps: Math.max(1, it.reps - 1) })}>−</button>
-                    <span class="val">{it.reps}</span>
-                    <button onClick={() => updateItem(i, { reps: Math.min(100, it.reps + 1) })}>+</button>
-                    <span class="muted small">reps</span>
-                  </div>
+                  {byId.get(it.exerciseId)?.kind === 'stretch' ? (
+                    <div class="stepper">
+                      <button onClick={() => updateItem(i, { reps: Math.max(5, it.reps - 5) })}>−</button>
+                      <span class="val">{it.reps}</span>
+                      <button onClick={() => updateItem(i, { reps: Math.min(300, it.reps + 5) })}>+</button>
+                      <span class="muted small">sek</span>
+                    </div>
+                  ) : (
+                    <div class="stepper">
+                      <button onClick={() => updateItem(i, { reps: Math.max(1, it.reps - 1) })}>−</button>
+                      <span class="val">{it.reps}</span>
+                      <button onClick={() => updateItem(i, { reps: Math.min(100, it.reps + 1) })}>+</button>
+                      <span class="muted small">reps</span>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
@@ -143,7 +152,11 @@ export function TemplateEditScreen({ id }: { id: string }) {
           chosen={tpl.items.map((i) => i.exerciseId)}
           onClose={() => setPicking(false)}
           onPick={(e) => {
-            update({ items: [...tpl.items, { exerciseId: e.id, sets: 3, reps: e.kind === 'kroppsvikt' ? 10 : 8 }] });
+            const item =
+              e.kind === 'stretch'
+                ? { exerciseId: e.id, sets: 2, reps: 30 }
+                : { exerciseId: e.id, sets: 3, reps: e.kind === 'kroppsvikt' ? 10 : 8 };
+            update({ items: [...tpl.items, item] });
             setPicking(false);
           }}
         />

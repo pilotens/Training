@@ -87,9 +87,9 @@ export function ExercisePicker({ title = 'Välj övning', onPick, onClose, chose
                 <button key={e.id} class="list-item" onClick={() => onPick(e)}>
                   <div class="main">
                     <div class="title">{e.name}</div>
-                    {(e.kind === 'kroppsvikt' || e.custom) && (
+                    {(e.kind !== 'vikt' || e.custom) && (
                       <div class="sub">
-                        {[e.kind === 'kroppsvikt' ? 'Kroppsvikt' : null, e.custom ? 'Egen' : null]
+                        {[e.kind === 'kroppsvikt' ? 'Kroppsvikt' : e.kind === 'stretch' ? 'Stretch' : null, e.custom ? 'Egen' : null]
                           .filter(Boolean)
                           .join(' · ')}
                       </div>

@@ -9,6 +9,8 @@ export interface RestState {
   endsAt: number;
   totalSec: number;
   label: string;
+  /** vila = vila mellan set, hold = håll en stretch. */
+  mode?: 'vila' | 'hold';
   /** Satt när tiden har gått ut. */
   doneAt?: number;
 }
@@ -78,8 +80,8 @@ export function setRestSound(on: boolean): void {
   soundOn = on;
 }
 
-export function startRest(sec: number, label: string): void {
-  state = { endsAt: Date.now() + sec * 1000, totalSec: sec, label };
+export function startRest(sec: number, label: string, mode: 'vila' | 'hold' = 'vila'): void {
+  state = { endsAt: Date.now() + sec * 1000, totalSec: sec, label, mode };
   emit();
 }
 

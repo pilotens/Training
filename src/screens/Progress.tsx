@@ -8,6 +8,7 @@ export function ProgressScreen() {
   const data = useLive(async () => {
     const [workouts, exercises, runs] = await Promise.all([getWorkouts(), getExercises(), getRuns()]);
     const rows = exercises
+      .filter((e) => e.kind !== 'stretch')
       .map((e) => {
         const points = exerciseHistory(workouts, e.id);
         if (points.length === 0) return null;

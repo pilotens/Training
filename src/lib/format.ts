@@ -28,12 +28,14 @@ export function formatWeight(weight: number, kind: ExerciseKind): string {
 
 /** "80 × 5", eller "KV × 12" / "+10 × 8". */
 export function formatSet(weight: number, reps: number, kind: ExerciseKind): string {
+  if (kind === 'stretch') return `${reps} s`;
   if (kind === 'kroppsvikt') return `${weight > 0 ? `+${formatNumber(weight)}` : 'KV'} × ${reps}`;
   return `${formatNumber(weight)} × ${reps}`;
 }
 
 /** "80 kg × 9", eller "KV × 12" / "+10 kg × 8". Tom vikt visas som "–". */
 export function formatSetLong(weight: number, reps: number, kind: ExerciseKind): string {
+  if (kind === 'stretch') return `Håll ${reps} s`;
   if (kind === 'kroppsvikt') return `${weight > 0 ? `+${formatNumber(weight)} kg` : 'KV'} × ${reps}`;
   return `${weight > 0 ? formatNumber(weight) : '–'} kg × ${reps}`;
 }

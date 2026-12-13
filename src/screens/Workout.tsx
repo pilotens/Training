@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { deleteWorkout, getExercises, getSettings, getWorkout, getWorkouts, putWorkout } from '../db/db';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { RestBar } from '../components/Rest';
@@ -97,8 +97,9 @@ export function WorkoutScreen({ id }: { id: string }) {
   const curSet = cur && curEx ? curEx.sets[cur.set] : null;
   const curInfo: Exercise | undefined = curEx ? exById.get(curEx.exerciseId) : undefined;
 
-  useEffect(() => setRepPage(0), [cur?.ex, cur?.set]);
-  useEffect(() => setWText(curSet ? weightText(curSet.weight) : ''), [cur?.ex, cur?.set, curSet?.weight]);
+  // Layout-effekter körs direkt efter omritningen, så rutan visar rätt vikt innan du hinner skriva.
+  useLayoutEffect(() => setRepPage(0), [cur?.ex, cur?.set]);
+  useLayoutEffect(() => setWText(curSet ? weightText(curSet.weight) : ''), [cur?.ex, cur?.set, curSet?.weight]);
 
   // Se till att aktuellt set syns ovanför panelen.
   useEffect(() => {
@@ -155,6 +156,20 @@ export function WorkoutScreen({ id }: { id: string }) {
     setWText(weightText(v));
   };
 
+  /** Ändrar hålltiden för en stretch (5 s åt gången), även för följande sidor. */
+  const setHold = (delta: number) => {
+    if (!cur) return;
+    const base = ref.current!;
+    const old = base.exercises[cur.ex].sets[cur.set].reps;
+    const v = Math.max(5, Math.min(300, old + delta));
+    commit(
+      updateExercise(base, cur.ex, (e) => ({
+        ...e,
+        sets: e.sets.map((s, k) => (k === cur.set || (k > cur.set && !s.done && s.reps === old) ? { ...s, reps: v } : s)),
+      })),
+    );
+  };
+
   /** Loggar aktuellt set med valt antal reps och startar vilan. */
   const log = (reps: number) => {
     if (!cur) return;
@@ -168,7 +183,8 @@ export function WorkoutScreen({ id }: { id: string }) {
     const following = nextOpenSet(next, cur);
     setActive(following);
     const info = exById.get(next.exercises[cur.ex].exerciseId);
-    if (following) startRest(info?.restSec ?? 90, info?.name ?? '');
+    if (info?.kind === 'stretch') startRest(reps, info.name, 'hold');
+    else if (following && (info?.restSec ?? 90) > 0) startRest(info?.restSec ?? 90, info?.name ?? '');
     else stopRest();
     (document.activeElement as HTMLElement | null)?.blur?.();
   };
@@ -209,7 +225,7 @@ export function WorkoutScreen({ id }: { id: string }) {
 
   const addExercise = (ex: Exercise) => {
     const base = ref.current!;
-    const entry = newExerciseEntry(ex.id, history, base.templateId, base.startedAt);
+    const entry = newExerciseEntry(ex.id, history, base.templateId, base.startedAt, ex.kind === 'stretch' ? 30 : 10);
     const next = { ...base, exercises: [...base.exercises, entry] };
     commit(next);
     setActive({ ex: next.exercises.length - 1, set: 0 });
@@ -351,6 +367,23 @@ export function WorkoutScreen({ id }: { id: string }) {
                 {prevForCur ? `förra ${formatSet(prevForCur.weight, prevForCur.reps, curInfo?.kind ?? 'vikt')}` : ''}
               </span>
             </div>
+            {curInfo?.kind === 'stretch' ? (
+              <>
+                <div class="weight-row">
+                  <button aria-label="Kortare" onClick={() => setHold(-5)}>
+                    −
+                  </button>
+                  <div class="hold-time">{curSet.reps} s</div>
+                  <button aria-label="Längre" onClick={() => setHold(5)}>
+                    +
+                  </button>
+                </div>
+                <button class="btn btn-primary btn-block btn-big" onClick={() => log(curSet.reps)}>
+                  Starta · håll {curSet.reps} s
+                </button>
+              </>
+            ) : (
+            <>
             <div class="weight-row">
               <button aria-label="Minska vikten" onClick={() => stepWeight(-1)}>
                 −
@@ -391,6 +424,8 @@ export function WorkoutScreen({ id }: { id: string }) {
                 ›
               </button>
             </div>
+            </>
+            )}
           </>
         ) : w.exercises.length > 0 ? (
           <div class="all-done">

@@ -1,9 +1,10 @@
-import type { Category, Exercise, ExerciseKind } from '../types';
+import type { Category, Exercise, ExerciseKind, Template } from '../types';
 
 type Row = [id: string, name: string, kind: ExerciseKind, restSec: number];
 
 const V: ExerciseKind = 'vikt';
 const K: ExerciseKind = 'kroppsvikt';
+const S: ExerciseKind = 'stretch';
 
 /**
  * Förifyllda övningar. Id:na är fasta så att backup-filer och
@@ -121,6 +122,18 @@ const SEED: Record<Category, Row[]> = {
     ['ryska-twister', 'Ryska twister', K, 60],
     ['dead-bug', 'Dead bug', K, 60],
   ],
+  Rörlighet: [
+    ['stretch-hoftbojare', 'Höftböjarstretch', S, 0],
+    ['stretch-hamstring', 'Hamstringsstretch', S, 0],
+    ['stretch-duvan', 'Duvan (säte)', S, 0],
+    ['stretch-lar-framsida', 'Lårstretch framsida', S, 0],
+    ['stretch-vad', 'Vadstretch', S, 0],
+    ['stretch-brost', 'Bröststretch mot ställningen', S, 0],
+    ['stretch-lats', 'Lats-stretch i ställningen', S, 0],
+    ['stretch-axel', 'Axelstretch över bröstet', S, 0],
+    ['stretch-triceps', 'Tricepsstretch', S, 0],
+    ['stretch-barnets', 'Barnets position', S, 0],
+  ],
 };
 
 export function seedExercises(): Exercise[] {
@@ -135,4 +148,57 @@ export function seedExercises(): Exercise[] {
       archived: false,
     })),
   );
+}
+
+/** Stretch efter passet, ca 7 minuter. Set = en gång per sida, reps = sekunder. */
+const STRETCH: Template['items'] = [
+  { exerciseId: 'stretch-hoftbojare', sets: 2, reps: 30 },
+  { exerciseId: 'stretch-hamstring', sets: 2, reps: 30 },
+  { exerciseId: 'stretch-duvan', sets: 2, reps: 30 },
+  { exerciseId: 'stretch-brost', sets: 2, reps: 30 },
+  { exerciseId: 'stretch-lats', sets: 2, reps: 30 },
+  { exerciseId: 'stretch-barnets', sets: 1, reps: 45 },
+];
+
+/**
+ * Tre färdiga helkroppspass på ca 1 timme. Allt görs vid en station:
+ * skivstångsställning med bänk, och hantlar i närheten. Ingen maskin.
+ */
+export function seedTemplates(): Template[] {
+  return [
+    {
+      id: 'mall-helkropp-a',
+      name: 'Helkropp A',
+      items: [
+        { exerciseId: 'knaboj', sets: 3, reps: 5 },
+        { exerciseId: 'bankpress', sets: 3, reps: 5 },
+        { exerciseId: 'skivstangsrodd', sets: 3, reps: 8 },
+        { exerciseId: 'rumanska-marklyft', sets: 3, reps: 8 },
+        ...STRETCH,
+      ],
+    },
+    {
+      id: 'mall-helkropp-b',
+      name: 'Helkropp B',
+      items: [
+        { exerciseId: 'marklyft', sets: 3, reps: 5 },
+        { exerciseId: 'militarpress', sets: 3, reps: 5 },
+        { exerciseId: 'chins', sets: 3, reps: 8 },
+        { exerciseId: 'utfallssteg', sets: 3, reps: 10 },
+        ...STRETCH,
+      ],
+    },
+    {
+      id: 'mall-helkropp-c',
+      name: 'Helkropp C',
+      items: [
+        { exerciseId: 'frontboj', sets: 3, reps: 6 },
+        { exerciseId: 'hantelpress-lutande', sets: 3, reps: 8 },
+        { exerciseId: 'hantelrodd', sets: 3, reps: 10 },
+        { exerciseId: 'hip-thrust', sets: 3, reps: 10 },
+        { exerciseId: 'fransk-press', sets: 3, reps: 10 },
+        ...STRETCH,
+      ],
+    },
+  ];
 }

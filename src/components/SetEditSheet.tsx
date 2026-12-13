@@ -39,6 +39,7 @@ export function SetEditSheet({ title, kind, weight, reps, onSave, onDelete, onUn
     <Sheet title={title} onClose={onClose}>
       <form onSubmit={save}>
         <div class="row-buttons">
+          {kind !== 'stretch' && (
           <label class="field">
             <span>{kind === 'kroppsvikt' ? 'Extravikt (kg)' : 'Vikt (kg)'}</span>
             <input
@@ -49,8 +50,9 @@ export function SetEditSheet({ title, kind, weight, reps, onSave, onDelete, onUn
               onInput={(e) => setW(e.currentTarget.value)}
             />
           </label>
+          )}
           <label class="field">
-            <span>Reps</span>
+            <span>{kind === 'stretch' ? 'Sekunder' : 'Reps'}</span>
             <input
               class="input"
               inputMode="numeric"

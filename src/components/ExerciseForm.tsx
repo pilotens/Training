@@ -62,20 +62,26 @@ export function ExerciseForm({ initial, submitLabel, onSubmit, existing, editing
       <div class="field">
         <span>Typ</span>
         <div class="segmented">
-          <button type="button" class={d.kind === 'vikt' ? 'on' : ''} onClick={() => set({ kind: 'vikt' })}>
+          <button type="button" class={d.kind === 'vikt' ? 'on' : ''} onClick={() => set({ kind: 'vikt', restSec: d.restSec || 90 })}>
             Vikt × reps
           </button>
-          <button type="button" class={d.kind === 'kroppsvikt' ? 'on' : ''} onClick={() => set({ kind: 'kroppsvikt' })}>
+          <button type="button" class={d.kind === 'kroppsvikt' ? 'on' : ''} onClick={() => set({ kind: 'kroppsvikt', restSec: d.restSec || 90 })}>
             Kroppsvikt
+          </button>
+          <button type="button" class={d.kind === 'stretch' ? 'on' : ''} onClick={() => set({ kind: 'stretch', restSec: 0 })}>
+            Stretch
           </button>
         </div>
         <span class="small muted" style="font-weight:400">
           {d.kind === 'vikt'
             ? 'Grafen visar vikt och uppskattat 1RM.'
-            : 'Vikten du loggar är extravikt. Grafen visar antal reps.'}
+            : d.kind === 'kroppsvikt'
+              ? 'Vikten du loggar är extravikt. Grafen visar antal reps.'
+              : 'Loggas i sekunder med ett tryck, som startar en hålltimer.'}
         </span>
       </div>
 
+      {d.kind !== 'stretch' && (
       <div class="field">
         <span>Vilotid</span>
         <div class="stepper">
@@ -88,6 +94,7 @@ export function ExerciseForm({ initial, submitLabel, onSubmit, existing, editing
           </button>
         </div>
       </div>
+      )}
 
       <button class="btn btn-primary btn-block" type="submit" style="margin-top:8px">
         {submitLabel}

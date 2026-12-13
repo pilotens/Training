@@ -2,12 +2,35 @@
 
 Min egen träningslogg för gymmet och löpningen. Appen är en webbapp (PWA) som sparas på hemskärmen och fungerar helt offline. All data ligger bara på telefonen, i IndexedDB. Det finns inga konton och ingen server.
 
-- Passmallar som du sätter ihop själv, och ungefär 100 färdiga övningar. Egna övningar går att lägga till.
+- Tre färdiga helkroppspass med stretch. Du kan också sätta ihop egna mallar av ungefär 100 färdiga övningar och lägga till egna övningar.
 - Ett nytt pass fylls i från förra gången du körde samma mall, och förra resultatet står bredvid varje set.
 - Ett set loggas med ett tryck, eller två om du ändrar vikten.
 - Vilotimern startar av sig själv, och skärmen hålls tänd medan appen är öppen.
 - Grafer över vikt och uppskattat 1RM, med personbästa markerat.
 - Historik, löpning med tempo, samt backup till en JSON-fil.
+
+## Färdiga pass
+
+Appen kommer med tre helkroppspass på ungefär en timme vardera. De är byggda kring fria vikter och skivstång, och allt görs vid en och samma station: en skivstångsställning med bänk, och hantlar i närheten. Du slipper alltså springa mellan maskiner. Kör dem i tur och ordning, A, B, C, A …
+
+| Pass | Övningar | Uppskattad tid |
+|---|---|---|
+| **Helkropp A** | Knäböj 3×5 · Bänkpress 3×5 · Skivstångsrodd 3×8 · Rumänska marklyft 3×8 | ca 65 min |
+| **Helkropp B** | Marklyft 3×5 · Militärpress 3×5 · Chins 3×8 · Utfallssteg med hantlar 3×10 | ca 60 min |
+| **Helkropp C** | Frontböj 3×6 · Lutande hantelpress 3×8 · Hantelrodd 3×10 · Hip thrust 3×10 · Fransk press 3×10 | ca 60 min |
+
+**Stretch efter varje pass (ca 7 min).** Varje stretch hålls 30 sekunder per sida:
+- Höftböjarstretch
+- Hamstringsstretch
+- Duvan
+- Bröststretch mot ställningen
+- Lats-stretch i ställningen
+
+Rutinen avslutas med barnets position i 45 sekunder.
+
+Stretchen loggas med ett tryck på **Starta**. Då startar en hålltimer som piper när tiden är slut. Med **+** och **−** ändrar du hålltiden, och den andra sidan följer med.
+
+Passen är vanliga mallar, så du kan ändra eller radera dem som du vill. Om du redan hade installerat appen läggs de till vid uppdateringen, och det du redan har lagt in ändras inte.
 
 ## Kom igång på datorn
 

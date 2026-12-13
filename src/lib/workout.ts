@@ -70,9 +70,10 @@ export function newExerciseEntry(
   history: Workout[],
   templateId: string | null,
   now: number,
+  defaultReps = DEFAULT_REPS,
 ): WorkoutExercise {
   const prev = findPrevious(history, exerciseId, templateId, now);
-  return { exerciseId, sets: plannedSets(prev, undefined, DEFAULT_REPS) };
+  return { exerciseId, sets: plannedSets(prev, undefined, defaultReps) };
 }
 
 /** Senaste avslutade passet. */

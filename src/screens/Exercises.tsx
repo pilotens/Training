@@ -27,7 +27,12 @@ export function ExercisesScreen() {
       <div class="main">
         <div class="title">{e.name}</div>
         <div class="sub">
-          {[e.category, e.kind === 'kroppsvikt' ? 'Kroppsvikt' : null, `vila ${formatDuration(e.restSec)}`, e.custom ? 'Egen' : null]
+          {[
+            e.category,
+            e.kind === 'kroppsvikt' ? 'Kroppsvikt' : e.kind === 'stretch' ? 'Stretch' : null,
+            e.kind !== 'stretch' ? `vila ${formatDuration(e.restSec)}` : null,
+            e.custom ? 'Egen' : null,
+          ]
             .filter(Boolean)
             .join(' · ')}
         </div>

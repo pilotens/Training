@@ -1,7 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { Exercise, Run, Settings, Template, Workout } from '../types';
 import { DEFAULT_SETTINGS } from '../types';
-import { seedExercises } from './seed';
+import { seedExercises, seedTemplates } from './seed';
 
 interface TraningDB extends DBSchema {
   exercises: { key: string; value: Exercise };
@@ -14,23 +14,30 @@ interface TraningDB extends DBSchema {
 export type StoreName = 'exercises' | 'templates' | 'workouts' | 'runs';
 
 const DB_NAME = 'traning';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 let dbPromise: Promise<IDBPDatabase<TraningDB>> | null = null;
 
 export function db(): Promise<IDBPDatabase<TraningDB>> {
   if (!dbPromise) {
     dbPromise = openDB<TraningDB>(DB_NAME, DB_VERSION, {
-      upgrade(database, oldVersion, _newVersion, tx) {
+      async upgrade(database, oldVersion, _newVersion, tx) {
         if (oldVersion < 1) {
           database.createObjectStore('exercises', { keyPath: 'id' });
           database.createObjectStore('templates', { keyPath: 'id' });
           database.createObjectStore('workouts', { keyPath: 'id' }).createIndex('startedAt', 'startedAt');
           database.createObjectStore('runs', { keyPath: 'id' }).createIndex('date', 'date');
           database.createObjectStore('meta');
-          const store = tx.objectStore('exercises');
-          for (const e of seedExercises()) void store.put(e);
-          void tx.objectStore('meta').put(DEFAULT_SETTINGS, 'settings');
+          await tx.objectStore('meta').put(DEFAULT_SETTINGS, 'settings');
+        }
+        if (oldVersion < 2) {
+          // Lägg till övningar och färdiga pass som saknas. Det du redan har ändras inte.
+          const exStore = tx.objectStore('exercises');
+          const haveEx = new Set(await exStore.getAllKeys());
+          for (const e of seedExercises()) if (!haveEx.has(e.id)) await exStore.put(e);
+          const tStore = tx.objectStore('templates');
+          const haveT = new Set(await tStore.getAllKeys());
+          for (const t of seedTemplates()) if (!haveT.has(t.id)) await tStore.put(t);
         }
       },
     });
