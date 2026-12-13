@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { deleteWorkout, getExercises, getSettings, getWorkout, getWorkouts, putWorkout } from '../db/db';
+import { ExerciseGuide, ExerciseThumb } from '../components/ExerciseGuide';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { RestBar } from '../components/Rest';
 import { SetEditSheet } from '../components/SetEditSheet';
@@ -27,6 +28,7 @@ import type { Exercise, ExerciseKind, Workout, WorkoutExercise } from '../types'
 type SheetState =
   | null
   | { type: 'menu'; ex: number }
+  | { type: 'guide'; ex: number }
   | { type: 'set'; ex: number; set: number }
   | { type: 'add' }
   | { type: 'swap'; ex: number }
@@ -321,7 +323,13 @@ export function WorkoutScreen({ id }: { id: string }) {
           return (
             <section class="ex-card" key={`${e.exerciseId}-${exIdx}`}>
               <div class="ex-head">
-                <span class="name">{info?.name ?? 'Okänd övning'}</span>
+                <button class="name" onClick={() => setSheet({ type: 'guide', ex: exIdx })}>
+                  <ExerciseThumb id={e.exerciseId} />
+                  <span>{info?.name ?? 'Okänd övning'}</span>
+                  <span class="info" aria-label="Så gör du">
+                    i
+                  </span>
+                </button>
                 <button class="icon-btn" aria-label="Ändra övning" onClick={() => setSheet({ type: 'menu', ex: exIdx })}>
                   ⋯
                 </button>
@@ -436,6 +444,18 @@ export function WorkoutScreen({ id }: { id: string }) {
           </div>
         ) : null}
       </div>
+
+      {sheet?.type === 'guide' &&
+        (() => {
+          const info = exById.get(w.exercises[sheet.ex]?.exerciseId ?? '');
+          return info ? (
+            <Sheet title={info.name} full onClose={() => setSheet(null)}>
+              <div class="scroll" style="padding:0 16px 24px">
+                <ExerciseGuide exercise={info} />
+              </div>
+            </Sheet>
+          ) : null;
+        })()}
 
       {sheet?.type === 'menu' &&
         (() => {

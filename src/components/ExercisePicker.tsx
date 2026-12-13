@@ -1,3 +1,4 @@
+import { ExerciseThumb } from './ExerciseGuide';
 import { useMemo, useState } from 'preact/hooks';
 import { getExercises, putExercise } from '../db/db';
 import { useLive } from '../lib/hooks';
@@ -85,6 +86,7 @@ export function ExercisePicker({ title = 'Välj övning', onPick, onClose, chose
             <div class="list">
               {list.map((e) => (
                 <button key={e.id} class="list-item" onClick={() => onPick(e)}>
+                  <ExerciseThumb id={e.id} />
                   <div class="main">
                     <div class="title">{e.name}</div>
                     {(e.kind !== 'vikt' || e.custom) && (

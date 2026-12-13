@@ -97,6 +97,12 @@ All data finns bara på telefonen, så gör en backup då och då.
 5. Tryck på ett loggat set om du vill rätta eller ta bort det.
 6. Om du trycker på ett set som inte är loggat än blir det nästa set som loggas.
 
+**Se hur en övning görs**
+- Tryck på övningens namn i passet, eller på övningen under **Mer → Övningar**.
+- Du ser en animerad figur som gör rörelsen, en kroppskarta med musklerna som arbetar och korta tips.
+- **Se video på YouTube** söker fram videor om tekniken. Det kräver internet, allt annat fungerar offline.
+- Egna övningar har ingen figur, bara videoknappen.
+
 **Vilotimer**
 - Vilotiden ställs in per övning under **Mer → Övningar**.
 - Timern räknar från en sluttid, så den visar rätt även om skärmen har varit släckt.
@@ -126,6 +132,9 @@ src/
   lib/workout.ts     förifyllning från förra passet, set-logik (+ test)
   lib/backup.ts      exportformat och kontroll vid import (+ test)
   lib/rest.ts        vilotimern
+  lib/figure.ts      figuren som visar övningar (leder, animation)
+  lib/patterns.ts    rörelserna, t.ex. knäböj och bänkpress
+  lib/guide.ts       muskler, tips och rörelse per övning (+ test)
   screens/           en fil per skärm
   components/        graf, övningsväljare, ark, flikar m.m.
 ```

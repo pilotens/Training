@@ -8,6 +8,7 @@ import { setRestSound } from './lib/rest';
 import { useRoute } from './lib/router';
 import { useWakeLock } from './lib/wakelock';
 import { BackupScreen } from './screens/Backup';
+import { ExerciseInfoScreen } from './screens/ExerciseInfo';
 import { ExerciseEditScreen } from './screens/ExerciseEdit';
 import { ExerciseProgressScreen } from './screens/ExerciseProgress';
 import { ExercisesScreen } from './screens/Exercises';
@@ -41,7 +42,9 @@ function route(parts: string[]) {
       if (b) return { tab: 'utveckling', view: <ExerciseProgressScreen id={b} key={b} /> };
       return { tab: 'utveckling', view: <ProgressScreen /> };
     case 'mer':
-      if (b === 'ovningar' && c) return { tab: 'mer', view: <ExerciseEditScreen id={c} key={c} /> };
+      if (b === 'ovningar' && c && (c === 'ny' || parts[3] === 'redigera'))
+        return { tab: 'mer', view: <ExerciseEditScreen id={c} key={c} /> };
+      if (b === 'ovningar' && c) return { tab: 'mer', view: <ExerciseInfoScreen id={c} key={c} /> };
       if (b === 'ovningar') return { tab: 'mer', view: <ExercisesScreen /> };
       if (b === 'backup') return { tab: 'mer', view: <BackupScreen /> };
       if (b === 'installningar') return { tab: 'mer', view: <SettingsScreen /> };

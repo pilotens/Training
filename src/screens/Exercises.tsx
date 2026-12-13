@@ -1,3 +1,4 @@
+import { ExerciseThumb } from '../components/ExerciseGuide';
 import { useMemo, useState } from 'preact/hooks';
 import { getExercises } from '../db/db';
 import { TopBar } from '../components/TopBar';
@@ -24,6 +25,7 @@ export function ExercisesScreen() {
 
   const row = (e: Exercise) => (
     <a key={e.id} class="list-item" href={`#/mer/ovningar/${e.id}`}>
+      <ExerciseThumb id={e.id} />
       <div class="main">
         <div class="title">{e.name}</div>
         <div class="sub">

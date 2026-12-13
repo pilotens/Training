@@ -28,7 +28,7 @@ export function ExerciseEditScreen({ id }: { id: string }) {
 
   return (
     <>
-      <TopBar title={isNew ? 'Ny övning' : (ex?.name ?? '')} back="/mer/ovningar" />
+      <TopBar title={isNew ? 'Ny övning' : (ex?.name ?? '')} back={isNew ? '/mer/ovningar' : `/mer/ovningar/${id}`} />
       <div class="content">
         <ExerciseForm
           key={id}
