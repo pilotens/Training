@@ -150,55 +150,63 @@ export function seedExercises(): Exercise[] {
   );
 }
 
-/** Stretch efter passet, ca 7 minuter. Set = en gång per sida, reps = sekunder. */
-const STRETCH: Template['items'] = [
-  { exerciseId: 'stretch-hoftbojare', sets: 2, reps: 30 },
-  { exerciseId: 'stretch-hamstring', sets: 2, reps: 30 },
-  { exerciseId: 'stretch-duvan', sets: 2, reps: 30 },
-  { exerciseId: 'stretch-brost', sets: 2, reps: 30 },
-  { exerciseId: 'stretch-lats', sets: 2, reps: 30 },
-  { exerciseId: 'stretch-barnets', sets: 1, reps: 45 },
-];
+const st = (exerciseId: string, sets = 2, reps = 30) => ({ exerciseId, sets, reps });
 
 /**
- * Tre färdiga helkroppspass på ca 1 timme. Allt görs vid en station:
- * skivstångsställning med bänk, och hantlar i närheten. Ingen maskin.
+ * Tre färdiga pass uppdelade på ben, bröst och rygg, ca 1 timme vardera.
+ * Allt görs vid en station: skivstångsställning med bänk, och hantlar i närheten.
+ * Axlar, armar och mage ligger där de passar. Varje pass slutar med stretch
+ * för de muskler som har tränats (set = en gång per sida, reps = sekunder).
  */
 export function seedTemplates(): Template[] {
   return [
     {
-      id: 'mall-helkropp-a',
-      name: 'Helkropp A',
+      id: 'mall-ben',
+      name: 'Ben',
       items: [
-        { exerciseId: 'knaboj', sets: 3, reps: 5 },
-        { exerciseId: 'bankpress', sets: 3, reps: 5 },
-        { exerciseId: 'skivstangsrodd', sets: 3, reps: 8 },
+        { exerciseId: 'knaboj', sets: 4, reps: 6 },
         { exerciseId: 'rumanska-marklyft', sets: 3, reps: 8 },
-        ...STRETCH,
+        { exerciseId: 'bulgarisk-splitboj', sets: 3, reps: 8 },
+        { exerciseId: 'hangande-benlyft', sets: 3, reps: 12 },
+        st('stretch-hoftbojare'),
+        st('stretch-lar-framsida'),
+        st('stretch-hamstring'),
+        st('stretch-duvan'),
+        st('stretch-vad'),
       ],
     },
     {
-      id: 'mall-helkropp-b',
-      name: 'Helkropp B',
+      id: 'mall-brost',
+      name: 'Bröst',
+      items: [
+        { exerciseId: 'bankpress', sets: 4, reps: 6 },
+        { exerciseId: 'hantelpress-lutande', sets: 3, reps: 10 },
+        { exerciseId: 'militarpress', sets: 3, reps: 8 },
+        { exerciseId: 'sidolyft', sets: 3, reps: 12 },
+        { exerciseId: 'fransk-press', sets: 3, reps: 10 },
+        st('stretch-brost'),
+        st('stretch-axel'),
+        st('stretch-triceps'),
+        st('stretch-barnets', 1, 45),
+      ],
+    },
+    {
+      id: 'mall-rygg',
+      name: 'Rygg',
       items: [
         { exerciseId: 'marklyft', sets: 3, reps: 5 },
-        { exerciseId: 'militarpress', sets: 3, reps: 5 },
         { exerciseId: 'chins', sets: 3, reps: 8 },
-        { exerciseId: 'utfallssteg', sets: 3, reps: 10 },
-        ...STRETCH,
-      ],
-    },
-    {
-      id: 'mall-helkropp-c',
-      name: 'Helkropp C',
-      items: [
-        { exerciseId: 'frontboj', sets: 3, reps: 6 },
-        { exerciseId: 'hantelpress-lutande', sets: 3, reps: 8 },
-        { exerciseId: 'hantelrodd', sets: 3, reps: 10 },
-        { exerciseId: 'hip-thrust', sets: 3, reps: 10 },
-        { exerciseId: 'fransk-press', sets: 3, reps: 10 },
-        ...STRETCH,
+        { exerciseId: 'skivstangsrodd', sets: 3, reps: 8 },
+        { exerciseId: 'omvanda-flyes', sets: 3, reps: 12 },
+        { exerciseId: 'skivstangscurl', sets: 3, reps: 10 },
+        { exerciseId: 'ryska-twister', sets: 3, reps: 16 },
+        st('stretch-lats'),
+        st('stretch-hamstring'),
+        st('stretch-barnets', 1, 45),
       ],
     },
   ];
 }
+
+/** Färdiga pass från en tidigare version som ersätts av passen ovan. */
+export const RETIRED_TEMPLATE_IDS = ['mall-helkropp-a', 'mall-helkropp-b', 'mall-helkropp-c'];

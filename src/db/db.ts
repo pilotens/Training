@@ -1,7 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { Exercise, Run, Settings, Template, Workout } from '../types';
 import { DEFAULT_SETTINGS } from '../types';
-import { seedExercises, seedTemplates } from './seed';
+import { RETIRED_TEMPLATE_IDS, seedExercises, seedTemplates } from './seed';
 
 interface TraningDB extends DBSchema {
   exercises: { key: string; value: Exercise };
@@ -14,7 +14,7 @@ interface TraningDB extends DBSchema {
 export type StoreName = 'exercises' | 'templates' | 'workouts' | 'runs';
 
 const DB_NAME = 'traning';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 let dbPromise: Promise<IDBPDatabase<TraningDB>> | null = null;
 
@@ -30,12 +30,15 @@ export function db(): Promise<IDBPDatabase<TraningDB>> {
           database.createObjectStore('meta');
           await tx.objectStore('meta').put(DEFAULT_SETTINGS, 'settings');
         }
-        if (oldVersion < 2) {
-          // Lägg till övningar och färdiga pass som saknas. Det du redan har ändras inte.
+        if (oldVersion < 3) {
+          // Lägg till övningar som saknas. Det du redan har ändras inte.
           const exStore = tx.objectStore('exercises');
           const haveEx = new Set(await exStore.getAllKeys());
           for (const e of seedExercises()) if (!haveEx.has(e.id)) await exStore.put(e);
+          // De gamla helkroppspassen ersätts av ben/bröst/rygg. Dina egna mallar och
+          // all historik ligger kvar.
           const tStore = tx.objectStore('templates');
+          for (const id of RETIRED_TEMPLATE_IDS) await tStore.delete(id);
           const haveT = new Set(await tStore.getAllKeys());
           for (const t of seedTemplates()) if (!haveT.has(t.id)) await tStore.put(t);
         }

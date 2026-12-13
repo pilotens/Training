@@ -2,7 +2,7 @@
 
 Min egen träningslogg för gymmet och löpningen. Appen är en webbapp (PWA) som sparas på hemskärmen och fungerar helt offline. All data ligger bara på telefonen, i IndexedDB. Det finns inga konton och ingen server.
 
-- Tre färdiga helkroppspass med stretch. Du kan också sätta ihop egna mallar av ungefär 100 färdiga övningar och lägga till egna övningar.
+- Tre färdiga pass (ben, bröst, rygg) med stretch. Du kan också sätta ihop egna mallar av ungefär 100 färdiga övningar och lägga till egna övningar.
 - Ett nytt pass fylls i från förra gången du körde samma mall, och förra resultatet står bredvid varje set.
 - Ett set loggas med ett tryck, eller två om du ändrar vikten.
 - Vilotimern startar av sig själv, och skärmen hålls tänd medan appen är öppen.
@@ -11,26 +11,25 @@ Min egen träningslogg för gymmet och löpningen. Appen är en webbapp (PWA) so
 
 ## Färdiga pass
 
-Appen kommer med tre helkroppspass på ungefär en timme vardera. De är byggda kring fria vikter och skivstång, och allt görs vid en och samma station: en skivstångsställning med bänk, och hantlar i närheten. Du slipper alltså springa mellan maskiner. Kör dem i tur och ordning, A, B, C, A …
+Appen kommer med tre pass uppdelade på ben, bröst och rygg, på ungefär en timme vardera. Passen bygger på fria vikter och skivstång. Allt görs vid en station: en skivstångsställning med bänk och hantlar i närheten, så du slipper springa mellan maskiner. Axlar, armar och mage ligger i det pass där de passar bäst.
 
-| Pass | Övningar | Uppskattad tid |
+| Pass | Övningar | Stretch efteråt |
 |---|---|---|
-| **Helkropp A** | Knäböj 3×5 · Bänkpress 3×5 · Skivstångsrodd 3×8 · Rumänska marklyft 3×8 | ca 65 min |
-| **Helkropp B** | Marklyft 3×5 · Militärpress 3×5 · Chins 3×8 · Utfallssteg med hantlar 3×10 | ca 60 min |
-| **Helkropp C** | Frontböj 3×6 · Lutande hantelpress 3×8 · Hantelrodd 3×10 · Hip thrust 3×10 · Fransk press 3×10 | ca 60 min |
+| **Ben** (+ mage) | Knäböj 4×6 · Rumänska marklyft 3×8 · Bulgarisk splitböj 3×8 per ben · Hängande benlyft 3×12 | Höftböjare, lårets framsida, hamstrings, duvan, vader |
+| **Bröst** (+ axlar, triceps) | Bänkpress 4×6 · Lutande hantelpress 3×10 · Militärpress 3×8 · Sidolyft 3×12 · Fransk press 3×10 | Bröst, axlar, triceps, barnets position |
+| **Rygg** (+ bakre axlar, biceps, mage) | Marklyft 3×5 · Chins 3×8 · Skivstångsrodd 3×8 · Omvända flyes 3×12 · Skivstångscurl 3×10 · Ryska twister 3×16 | Lats, hamstrings, barnets position |
 
-**Stretch efter varje pass (ca 7 min).** Varje stretch hålls 30 sekunder per sida:
-- Höftböjarstretch
-- Hamstringsstretch
-- Duvan
-- Bröststretch mot ställningen
-- Lats-stretch i ställningen
+**Stretchen:**
+- Varje stretch hålls 30 sekunder per sida. Barnets position hålls 45 sekunder.
+- Tryck på **Starta** för att logga en stretch. Då startar en hålltimer som piper när tiden är slut.
+- Med **+** och **−** ändrar du hålltiden, och den andra sidan följer med.
 
-Rutinen avslutas med barnets position i 45 sekunder.
+**Ändra passen:** Passen är vanliga mallar, så du kan ändra eller radera dem.
 
-Stretchen loggas med ett tryck på **Starta**. Då startar en hålltimer som piper när tiden är slut. Med **+** och **−** ändrar du hålltiden, och den andra sidan följer med.
-
-Passen är vanliga mallar, så du kan ändra eller radera dem som du vill. Om du redan hade installerat appen läggs de till vid uppdateringen, och det du redan har lagt in ändras inte.
+**Vid uppdatering:**
+- Helkroppspassen från den tidigare versionen ersätts av de här tre passen.
+- Dina egna mallar och all historik ligger kvar.
+- Vikterna från tidigare pass förs över, eftersom appen hämtar förra resultatet för varje övning.
 
 ## Kom igång på datorn
 
