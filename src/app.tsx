@@ -6,6 +6,7 @@ import { UpdateBanner } from './components/UpdateBanner';
 import { useLive } from './lib/hooks';
 import { setRestSound } from './lib/rest';
 import { useRoute } from './lib/router';
+import { useWakeLock } from './lib/wakelock';
 import { BackupScreen } from './screens/Backup';
 import { ExerciseEditScreen } from './screens/ExerciseEdit';
 import { ExerciseProgressScreen } from './screens/ExerciseProgress';
@@ -54,6 +55,9 @@ export function App() {
   const parts = useRoute();
   const settings = useLive(getSettings);
   const path = parts.join('/');
+
+  // Skärmen hålls tänd så länge appen är öppen.
+  useWakeLock(settings?.keepAwake ?? false);
 
   useEffect(() => {
     if (settings) setRestSound(settings.sound);

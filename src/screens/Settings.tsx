@@ -25,7 +25,7 @@ export function SettingsScreen() {
           ))}
         </div>
 
-        <div class="section-title">Under passet</div>
+        <div class="section-title">Ljud och skärm</div>
         <div class="list">
           <div class="switch-row">
             <div>
@@ -43,7 +43,7 @@ export function SettingsScreen() {
           <div class="switch-row">
             <div>
               <div>Håll skärmen tänd</div>
-              <div class="small muted">Så att timern syns och hörs.</div>
+              <div class="small muted">Så länge appen är öppen.</div>
             </div>
             <button
               class={`switch${s.keepAwake ? ' on' : ''}`}

@@ -9,7 +9,6 @@ import { useLive, useTick } from '../lib/hooks';
 import { startRest, stopRest } from '../lib/rest';
 import { navigate } from '../lib/router';
 import { unlockAudio } from '../lib/sound';
-import { useWakeLock } from '../lib/wakelock';
 import {
   copyExercises,
   findPrevious,
@@ -50,8 +49,6 @@ export function WorkoutScreen({ id }: { id: string }) {
   const loggerRef = useRef<HTMLDivElement>(null);
   const [loggerH, setLoggerH] = useState(280);
   const now = useTick(1000);
-
-  useWakeLock(settings?.keepAwake ?? false);
 
   // Ladda passet och historiken.
   useEffect(() => {

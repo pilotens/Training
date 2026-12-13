@@ -5,7 +5,7 @@ Min egen träningslogg för gymmet och löpningen. Appen är en webbapp (PWA) so
 - Passmallar som du sätter ihop själv, och ungefär 100 färdiga övningar. Egna övningar går att lägga till.
 - Ett nytt pass fylls i från förra gången du körde samma mall, och förra resultatet står bredvid varje set.
 - Ett set loggas med ett tryck, eller två om du ändrar vikten.
-- Vilotimern startar av sig själv.
+- Vilotimern startar av sig själv, och skärmen hålls tänd medan appen är öppen.
 - Grafer över vikt och uppskattat 1RM, med personbästa markerat.
 - Historik, löpning med tempo, samt backup till en JSON-fil.
 
@@ -79,7 +79,7 @@ All data finns bara på telefonen, så gör en backup då och då.
 - Vilotiden ställs in per övning under **Mer → Övningar**.
 - Timern räknar från en sluttid, så den visar rätt även om skärmen har varit släckt.
 - När vilan är slut hörs ett pip och skärmen blinkar grönt.
-- På iPhone kan en webbapp inte vibrera och inte väcka en låst telefon. Därför hålls skärmen tänd under passet. Det kan du stänga av under **Inställningar**.
+- På iPhone kan en webbapp inte vibrera och inte väcka en låst telefon. Därför hålls skärmen tänd så länge appen är öppen. Det kan du stänga av under **Inställningar**.
 - Pipet hörs inte om telefonen står på ljudlöst.
 
 **1RM och personbästa**
